@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sorting Arena - watch two sorting algorithms race side by side.">
+  <title>Sorting Arena</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="hero">
+      <p class="eyebrow">Sorting visualizer</p>
+      <h1>Sorting Arena</h1>
+      <p class="lede">Race two sorting algorithms on the same random array and watch them work, one step at a time.</p>
+    </header>
+
+    <section class="controls" aria-label="Race settings">
+      <div class="control-grid">
+        <label class="field" for="algo1">
+          <span class="field-label">Algorithm 1</span>
+          <select id="algo1">
+            <option>Bubble Sort</option>
+            <option>Selection Sort</option>
+            <option>Insertion Sort</option>
+            <option>Merge Sort</option>
+            <option>Quick Sort</option>
+            <option>Heap Sort</option>
+            <option>Shell Sort</option>
+          </select>
+        </label>
+
+        <label class="field" for="algo2">
+          <span class="field-label">Algorithm 2</span>
+          <select id="algo2">
+            <option>Bubble Sort</option>
+            <option>Selection Sort</option>
+            <option>Insertion Sort</option>
+            <option>Merge Sort</option>
+            <option selected>Quick Sort</option>
+            <option>Heap Sort</option>
+            <option>Shell Sort</option>
+          </select>
+        </label>
+
+        <label class="field" for="size">
+          <span class="field-label">Array size <output id="sizeOut" for="size">15</output></span>
+          <input type="range" id="size" min="5" max="100" step="1" value="15">
+          <span class="range-hint"><span>5</span><span>100</span></span>
+        </label>
+
+        <label class="field" for="speed">
+          <span class="field-label">Animation speed</span>
+          <input type="range" id="speed" min="1" max="100" step="1" value="85">
+          <span class="range-hint"><span>Slow</span><span>Fast</span></span>
+        </label>
+      </div>
+
+      <div class="button-row">
+        <button id="start" class="btn primary" type="button">Start</button>
+        <button id="stop" class="btn ghost" type="button" disabled>Stop</button>
+      </div>
+    </section>
+
+    <div class="legend" aria-hidden="true">
+      <span><i class="dot normal"></i>Unsorted</span>
+      <span><i class="dot active"></i>Comparing</span>
+      <span><i class="dot done"></i>Sorted</span>
+    </div>
+
+    <p id="winner" class="winner" role="status" aria-live="polite" hidden></p>
+
+    <section class="arena" aria-label="Algorithm race">
+      <article class="panel">
+        <div class="panel-head">
+          <p class="panel-label">Algorithm 1</p>
+          <h2 id="title1">Bubble Sort</h2>
+        </div>
+        <div id="chart1" class="chart" role="img" aria-label="Bars being sorted by algorithm 1"></div>
+        <p id="counters1" class="counters">
+          <span>Comparisons: 0</span><span>Swaps: 0</span><span class="status">Ready</span>
+        </p>
+      </article>
+
+      <article class="panel">
+        <div class="panel-head">
+          <p class="panel-label">Algorithm 2</p>
+          <h2 id="title2">Quick Sort</h2>
+        </div>
+        <div id="chart2" class="chart" role="img" aria-label="Bars being sorted by algorithm 2"></div>
+        <p id="counters2" class="counters">
+          <span>Comparisons: 0</span><span>Swaps: 0</span><span class="status">Ready</span>
+        </p>
+      </article>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
