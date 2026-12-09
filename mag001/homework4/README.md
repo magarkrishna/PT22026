@@ -36,4 +36,4 @@ Open `index.html` in any browser.
 
 ## Live demo
 
-Hugging Face Space link is stored in [`../homework4.txt`](../homework4.txt).
+Hugging Face Space link is stored in [`homework4.txt`](homework4.txt).
