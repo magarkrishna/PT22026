@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1250" width="1000" height="1250" role="img" aria-label="Line illustration of a film strip with a play symbol">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#121110"/><stop offset="1" stop-color="#080808"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.45" r="0.55">
+      <stop offset="0" stop-color="#c9bda4" stop-opacity="0.13"/><stop offset="1" stop-color="#c9bda4" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="vig" cx="0.5" cy="0.5" r="0.75">
+      <stop offset="0.45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.78"/>
+    </radialGradient>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+  </defs>
+
+  <rect width="1000" height="1250" fill="url(#bg)"/>
+  <circle cx="500" cy="600" r="420" fill="url(#glow)"/>
+
+  <g fill="none" stroke="#ddd2ba" stroke-linejoin="round">
+    <!-- strip -->
+    <rect x="318" y="190" width="364" height="870" rx="14" stroke-width="3" opacity="0.6"/>
+
+    <!-- sprocket holes -->
+    <g fill="#ddd2ba" stroke="none" opacity="0.35">
+      <rect x="338" y="220" width="24" height="34" rx="4"/>
+      <rect x="338" y="284" width="24" height="34" rx="4"/>
+      <rect x="338" y="348" width="24" height="34" rx="4"/>
+      <rect x="338" y="412" width="24" height="34" rx="4"/>
+      <rect x="338" y="476" width="24" height="34" rx="4"/>
+      <rect x="338" y="540" width="24" height="34" rx="4"/>
+      <rect x="338" y="604" width="24" height="34" rx="4"/>
+      <rect x="338" y="668" width="24" height="34" rx="4"/>
+      <rect x="338" y="732" width="24" height="34" rx="4"/>
+      <rect x="338" y="796" width="24" height="34" rx="4"/>
+      <rect x="338" y="860" width="24" height="34" rx="4"/>
+      <rect x="338" y="924" width="24" height="34" rx="4"/>
+      <rect x="338" y="988" width="24" height="34" rx="4"/>
+
+      <rect x="638" y="220" width="24" height="34" rx="4"/>
+      <rect x="638" y="284" width="24" height="34" rx="4"/>
+      <rect x="638" y="348" width="24" height="34" rx="4"/>
+      <rect x="638" y="412" width="24" height="34" rx="4"/>
+      <rect x="638" y="476" width="24" height="34" rx="4"/>
+      <rect x="638" y="540" width="24" height="34" rx="4"/>
+      <rect x="638" y="604" width="24" height="34" rx="4"/>
+      <rect x="638" y="668" width="24" height="34" rx="4"/>
+      <rect x="638" y="732" width="24" height="34" rx="4"/>
+      <rect x="638" y="796" width="24" height="34" rx="4"/>
+      <rect x="638" y="860" width="24" height="34" rx="4"/>
+      <rect x="638" y="924" width="24" height="34" rx="4"/>
+      <rect x="638" y="988" width="24" height="34" rx="4"/>
+    </g>
+
+    <!-- frames -->
+    <rect x="386" y="232" width="228" height="230" stroke-width="2" opacity="0.4"/>
+    <rect x="386" y="504" width="228" height="230" stroke-width="2" opacity="0.4"/>
+    <rect x="386" y="776" width="228" height="230" stroke-width="2" opacity="0.4"/>
+
+    <!-- play symbol -->
+    <path d="M462,572 L566,619 L462,666 Z" fill="#ddd2ba" stroke="none" opacity="0.65"/>
+    <!-- small mountain / scene lines -->
+    <path d="M410,430 L470,370 L520,420 L560,382 L590,430" stroke-width="2" opacity="0.3"/>
+    <path d="M410,948 L458,900 L500,940 L540,912 L590,948" stroke-width="2" opacity="0.3"/>
+  </g>
+
+  <rect width="1000" height="1250" fill="url(#vig)"/>
+  <rect width="1000" height="1250" filter="url(#grain)" opacity="0.14" style="mix-blend-mode:overlay"/>
+</svg>

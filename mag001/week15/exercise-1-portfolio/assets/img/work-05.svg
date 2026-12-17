@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1250" width="1000" height="1250" role="img" aria-label="Line illustration of chat bubbles">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#111110"/><stop offset="1" stop-color="#080808"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.48" r="0.55">
+      <stop offset="0" stop-color="#c9bda4" stop-opacity="0.12"/><stop offset="1" stop-color="#c9bda4" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="vig" cx="0.5" cy="0.5" r="0.75">
+      <stop offset="0.45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.78"/>
+    </radialGradient>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+  </defs>
+
+  <rect width="1000" height="1250" fill="url(#bg)"/>
+  <circle cx="500" cy="600" r="420" fill="url(#glow)"/>
+
+  <g fill="none" stroke="#ddd2ba" stroke-linejoin="round">
+    <!-- left bubble -->
+    <rect x="190" y="380" width="450" height="230" rx="48" stroke-width="3" opacity="0.62"/>
+    <path d="M270,610 L250,706 L346,610" stroke-width="3" opacity="0.62"/>
+
+    <!-- dots -->
+    <g fill="#ddd2ba" stroke="none" opacity="0.55">
+      <circle cx="330" cy="495" r="11"/>
+      <circle cx="415" cy="495" r="11"/>
+      <circle cx="500" cy="495" r="11"/>
+    </g>
+
+    <!-- right bubble -->
+    <rect x="470" y="700" width="340" height="170" rx="40" stroke-width="3" opacity="0.48"/>
+    <path d="M700,870 L722,946 L632,870" stroke-width="3" opacity="0.48"/>
+
+    <!-- lines inside the right bubble -->
+    <g stroke-width="2.5" opacity="0.32">
+      <path d="M525,760 L740,760"/>
+      <path d="M525,806 L660,806"/>
+    </g>
+
+    <!-- small cursor / spark -->
+    <path d="M742,322 L742,394 L770,372 L788,414 L806,406 L788,364 L818,360 Z" fill="#ddd2ba" stroke="none" opacity="0.6"/>
+  </g>
+
+  <rect width="1000" height="1250" fill="url(#vig)"/>
+  <rect width="1000" height="1250" filter="url(#grain)" opacity="0.14" style="mix-blend-mode:overlay"/>
+</svg>

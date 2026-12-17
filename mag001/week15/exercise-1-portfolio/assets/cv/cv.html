@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Krishna Magar — CV</title>
+<style>
+  @font-face {
+    font-family: "Instrument Serif";
+    src: url("../fonts/instrument-serif-regular.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Instrument Serif";
+    src: url("../fonts/instrument-serif-italic.woff2") format("woff2");
+    font-weight: 400;
+    font-style: italic;
+  }
+
+  @page { size: A4; margin: 0; }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #fff; color: #141311; }
+  body {
+    font-family: "Helvetica Neue", Arial, "Segoe UI", sans-serif;
+    font-size: 9.2pt;
+    line-height: 1.45;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .page {
+    width: 210mm;
+    min-height: 297mm;
+    padding: 14mm 16mm 10mm;
+    position: relative;
+  }
+
+  /* ---------- Head ---------- */
+  .head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 10mm;
+    border-bottom: 1.4pt solid #141311;
+    padding-bottom: 4.5mm;
+  }
+  .name {
+    font-family: "Instrument Serif", Georgia, serif;
+    font-size: 33pt;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    margin: 0;
+  }
+  .name .cn {
+    font-family: "Songti SC", "STSong", "SimSun", serif;
+    font-size: 11pt;
+    letter-spacing: 0.35em;
+    margin-left: 4mm;
+    color: #57534b;
+    vertical-align: 5pt;
+  }
+  .role {
+    margin: 2.2mm 0 0;
+    font-size: 7.6pt;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #5d5a54;
+  }
+  .contact {
+    text-align: right;
+    font-size: 8.2pt;
+    color: #33302b;
+    line-height: 1.65;
+    white-space: nowrap;
+  }
+  .contact a { color: #141311; text-decoration: none; }
+
+  /* ---------- Sections ---------- */
+  section { margin-top: 6.2mm; }
+  h2 {
+    font-size: 7.4pt;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: #6b665e;
+    margin: 0 0 2.6mm;
+    font-weight: 600;
+  }
+
+  .profile { margin: 0; max-width: 170mm; color: #2b2925; }
+
+  .row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 6mm;
+  }
+  .row + .row { margin-top: 3.2mm; }
+  h3 {
+    font-size: 10pt;
+    font-weight: 600;
+    margin: 0;
+    letter-spacing: 0.01em;
+  }
+  .sub { color: #55524c; font-size: 8.6pt; }
+  .when { white-space: nowrap; color: #6b665e; font-size: 8.2pt; }
+
+  .langs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.8mm 7mm;
+    color: #2b2925;
+  }
+  .langs b { font-weight: 600; }
+
+  .skills { color: #2b2925; letter-spacing: 0.01em; }
+
+  .proj + .proj { margin-top: 2.8mm; }
+  .proj-head {
+    display: flex;
+    align-items: baseline;
+    gap: 4mm;
+    flex-wrap: wrap;
+  }
+  .proj-head .t { font-weight: 600; color: #141311; }
+  .proj-head .s { color: #6b665e; font-size: 8.2pt; }
+  .proj p {
+    margin: 0.7mm 0 0;
+    color: #4a4741;
+    font-size: 8.6pt;
+    max-width: 168mm;
+  }
+
+  .foot {
+    position: absolute;
+    left: 16mm;
+    right: 16mm;
+    bottom: 8mm;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 7.2pt;
+    color: #8a857a;
+    border-top: 0.5pt solid #ddd9d1;
+    padding-top: 2mm;
+  }
+</style>
+</head>
+<body>
+  <div class="page">
+    <header class="head">
+      <div>
+        <h1 class="name">Krishna Magar<span class="cn">宇泽</span></h1>
+        <p class="role">Software Engineering Student</p>
+      </div>
+      <div class="contact">
+        <a href="mailto:krishnamagar0216@gmail.com">krishnamagar0216@gmail.com</a><br />
+        <a href="https://github.com/magarkrishna">github.com/magarkrishna</a><br />
+        <a href="https://instagram.com/magarkrishna_">instagram.com/magarkrishna_</a><br />
+        Nepal
+      </div>
+    </header>
+
+    <section>
+      <h2>Profile</h2>
+      <p class="profile">
+        Software engineering student who believes good software is often the simplest. I build small,
+        focused tools that solve real problems and care about the details users feel but never notice.
+        Currently studying at Yunnan University and open to internships and collaborations.
+      </p>
+    </section>
+
+    <section>
+      <h2>Education</h2>
+      <div class="row">
+        <div>
+          <h3>Yunnan University, Kunming, China</h3>
+          <span class="sub">B.E. Software Engineering</span>
+        </div>
+        <span class="when">2023 to present</span>
+      </div>
+      <div class="row">
+        <div>
+          <h3>Pinnacle College, Lalitpur, Nepal</h3>
+          <span class="sub">High school</span>
+        </div>
+        <span class="when">2021 to 2023</span>
+      </div>
+    </section>
+
+    <section>
+      <h2>Skills</h2>
+      <p class="skills">HTML · CSS · JavaScript · React · C++ · Python · Django · Flask · PHP · MySQL</p>
+    </section>
+
+    <section>
+      <h2>Languages</h2>
+      <div class="langs">
+        <span><b>Nepali</b> native</span>
+        <span><b>English</b> IELTS 9</span>
+        <span><b>Hindi</b> C2</span>
+        <span><b>Chinese</b> HSK 4</span>
+        <span><b>German</b> B1</span>
+        <span><b>Japanese</b> N5</span>
+      </div>
+    </section>
+
+    <section>
+      <h2>Selected Projects</h2>
+
+      <div class="proj">
+        <div class="proj-head"><span class="t">Petal</span><span class="s">Python · Scikit-learn</span></div>
+        <p>Compared classifiers on the iris dataset and built a small form that returns a species with a confidence score.</p>
+      </div>
+
+      <div class="proj">
+        <div class="proj-head"><span class="t">Roadsense</span><span class="s">Python · OpenCV · PyTorch</span></div>
+        <p>Real-time vehicle detection and segmentation, with speed estimated from how quickly each box moves between frames.</p>
+      </div>
+
+      <div class="proj">
+        <div class="proj-head"><span class="t">Reelhouse</span><span class="s">Python · Flask · JavaScript</span></div>
+        <p>An explainable movie recommender that suggests neighbours by genre, mood and rating, with a reason for every pick.</p>
+      </div>
+
+      <div class="proj">
+        <div class="proj-head"><span class="t">Platewise</span><span class="s">Python · TensorFlow · Flask</span></div>
+        <p>Food image classifier served through a Flask upload page, returning the dish and an honest confidence score.</p>
+      </div>
+
+      <div class="proj">
+        <div class="proj-head"><span class="t">Echo</span><span class="s">Python · NLP · Flask</span></div>
+        <p>A dialogue-first chatbot that remembers context, asks follow-up questions and admits when it does not know.</p>
+      </div>
+
+      <div class="proj">
+        <div class="proj-head"><span class="t">Hanzi</span><span class="s">HTML · CSS · JavaScript</span></div>
+        <p>A static Chinese practice site with stroke order, tones and a lightweight spaced-repetition queue.</p>
+      </div>
+
+      <div class="proj">
+        <div class="proj-head"><span class="t">Field Notes</span><span class="s">HTML · CSS · Nginx · Docker</span></div>
+        <p>This portfolio: an editorial layout with a star field, bilingual typewriter swaps and project notes, served by Nginx.</p>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <span>Krishna Magar, Curriculum Vitae</span>
+      <span>magarkrishna.github.io/Portfolio</span>
+    </footer>
+  </div>
+</body>
+</html>

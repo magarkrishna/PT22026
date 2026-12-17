@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1250" width="1000" height="1250" role="img" aria-label="Line illustration of a noodle bowl with steam and chopsticks">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#121110"/><stop offset="1" stop-color="#080808"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.62" r="0.55">
+      <stop offset="0" stop-color="#c9bda4" stop-opacity="0.13"/><stop offset="1" stop-color="#c9bda4" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="vig" cx="0.5" cy="0.5" r="0.75">
+      <stop offset="0.45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.78"/>
+    </radialGradient>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+  </defs>
+
+  <rect width="1000" height="1250" fill="url(#bg)"/>
+  <circle cx="500" cy="760" r="430" fill="url(#glow)"/>
+
+  <g fill="none" stroke="#ddd2ba" stroke-linecap="round" stroke-linejoin="round">
+    <!-- plate -->
+    <ellipse cx="500" cy="940" rx="330" ry="86" stroke-width="2" opacity="0.3"/>
+
+    <!-- bowl -->
+    <path d="M236,742 C248,880 356,948 500,948 C644,948 752,880 764,742 Z" stroke-width="3" opacity="0.6"/>
+    <ellipse cx="500" cy="742" rx="264" ry="56" stroke-width="3" opacity="0.6"/>
+
+    <!-- noodles -->
+    <g stroke-width="2.5" opacity="0.45">
+      <path d="M372,742 C388,700 424,724 436,684"/>
+      <path d="M440,742 C456,698 492,722 502,676"/>
+      <path d="M512,742 C528,700 560,722 570,682"/>
+      <path d="M584,742 C598,706 624,724 634,690"/>
+      <path d="M410,760 C438,730 470,768 500,740 C530,712 560,752 590,726"/>
+    </g>
+
+    <!-- egg -->
+    <circle cx="600" cy="760" r="46" stroke-width="3" opacity="0.55"/>
+    <circle cx="600" cy="760" r="17" stroke-width="2" opacity="0.35"/>
+
+    <!-- steam -->
+    <g stroke-width="2.5" opacity="0.28">
+      <path d="M410,650 C390,606 430,576 410,532"/>
+      <path d="M500,640 C480,592 520,560 500,514"/>
+      <path d="M590,650 C570,606 610,576 590,532"/>
+    </g>
+
+    <!-- chopsticks -->
+    <g stroke-width="3" opacity="0.5">
+      <path d="M618,548 L776,712"/>
+      <path d="M650,522 L808,686"/>
+    </g>
+  </g>
+
+  <rect width="1000" height="1250" fill="url(#vig)"/>
+  <rect width="1000" height="1250" filter="url(#grain)" opacity="0.14" style="mix-blend-mode:overlay"/>
+</svg>
