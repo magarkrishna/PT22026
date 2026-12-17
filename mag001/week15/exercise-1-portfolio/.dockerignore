@@ -1,0 +1,11 @@
+# Keep the build context tiny and deterministic
+.git
+.gitignore
+.gitattributes
+.vscode
+.idea
+*.md
+Dockerfile
+.dockerignore
+docker-compose.yml
+screenshots
