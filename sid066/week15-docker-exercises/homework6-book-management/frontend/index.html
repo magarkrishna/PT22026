@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BookHub | Online Book Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+    <div class="container topbar-inner">
+        <a class="brand" href="/">
+            <span class="brand-mark">BH</span>
+            <span class="brand-text">
+                <strong>BookHub</strong>
+                <small>Library Manager</small>
+            </span>
+        </a>
+        <nav class="nav" aria-label="Main navigation">
+            <a href="/api/health" target="_blank" rel="noopener">API Health</a>
+            <a href="/api/books" target="_blank" rel="noopener">Books JSON</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <section class="hero">
+        <div>
+            <p class="eyebrow">Online Book Management System</p>
+            <h1>Your library, organized.</h1>
+            <p class="hero-text">
+                Track every title, author, and borrower in one place. The interface talks
+                to a REST API running in its own container, backed by MySQL.
+            </p>
+        </div>
+        <button type="button" class="btn btn-primary" id="add-book-btn">
+            <span aria-hidden="true">+</span> Add Book
+        </button>
+    </section>
+
+    <section class="stats" aria-label="Library statistics">
+        <article class="stat-card">
+            <span class="stat-label">Total books</span>
+            <strong id="stat-total">0</strong>
+        </article>
+        <article class="stat-card stat-available">
+            <span class="stat-label">Available</span>
+            <strong id="stat-available">0</strong>
+        </article>
+        <article class="stat-card stat-borrowed">
+            <span class="stat-label">Borrowed</span>
+            <strong id="stat-borrowed">0</strong>
+        </article>
+        <article class="stat-card">
+            <span class="stat-label">Categories</span>
+            <strong id="stat-categories">0</strong>
+        </article>
+    </section>
+
+    <section class="panel">
+        <div class="toolbar">
+            <label class="search-box" for="search-input">
+                <span class="search-icon" aria-hidden="true">&#128269;</span>
+                <input
+                    type="search"
+                    id="search-input"
+                    placeholder="Search title, author, ISBN, or category..."
+                    autocomplete="off"
+                >
+            </label>
+
+            <select id="status-filter" aria-label="Filter by status">
+                <option value="">All statuses</option>
+                <option value="available">Available</option>
+                <option value="borrowed">Borrowed</option>
+            </select>
+
+            <button type="button" class="btn btn-ghost" id="refresh-btn">Refresh</button>
+        </div>
+
+        <div class="table-wrap" id="table-wrap">
+            <table class="data-table">
+                <thead>
+                <tr>
+                    <th>Title &amp; author</th>
+                    <th>ISBN</th>
+                    <th>Category</th>
+                    <th>Year</th>
+                    <th>Status</th>
+                    <th>Borrower</th>
+                    <th class="actions-col">Actions</th>
+                </tr>
+                </thead>
+                <tbody id="books-body"></tbody>
+            </table>
+        </div>
+
+        <div class="loading-state" id="loading-state" hidden>Loading books...</div>
+
+        <div class="empty-state" id="empty-state" hidden>
+            <div class="empty-icon" aria-hidden="true">&#128214;</div>
+            <h2>No books found</h2>
+            <p id="empty-message">Add a book or adjust your search.</p>
+            <button type="button" class="btn btn-primary" id="empty-add-btn">Add a book</button>
+        </div>
+    </section>
+</main>
+
+<footer class="footer">
+    <div class="container footer-inner">
+        <span>BookHub &middot; Nginx frontend + Node.js API + MySQL</span>
+        <span>Docker Compose practice</span>
+    </div>
+</footer>
+
+<dialog class="dialog" id="book-dialog" aria-labelledby="dialog-title">
+    <form id="book-form" novalidate>
+        <div class="dialog-head">
+            <div>
+                <p class="eyebrow" id="dialog-eyebrow">Library</p>
+                <h2 id="dialog-title">Add Book</h2>
+            </div>
+            <button type="button" class="icon-close" id="dialog-close" aria-label="Close dialog">&times;</button>
+        </div>
+
+        <input type="hidden" id="book-id" name="book-id">
+
+        <div class="form-grid">
+            <div class="field full">
+                <label for="title">Title</label>
+                <input type="text" id="title" name="title" maxlength="200" placeholder="e.g. Clean Code" required>
+            </div>
+
+            <div class="field">
+                <label for="author">Author</label>
+                <input type="text" id="author" name="author" maxlength="150" placeholder="e.g. Robert C. Martin" required>
+            </div>
+
+            <div class="field">
+                <label for="isbn">ISBN</label>
+                <input type="text" id="isbn" name="isbn" maxlength="20" placeholder="10 or 13 digits" required>
+            </div>
+
+            <div class="field">
+                <label for="category">Category</label>
+                <input type="text" id="category" name="category" maxlength="80" placeholder="e.g. Software Engineering">
+            </div>
+
+            <div class="field">
+                <label for="published_year">Published year</label>
+                <input type="number" id="published_year" name="published_year" min="1000" step="1" placeholder="e.g. 2008" required>
+            </div>
+
+            <div class="field">
+                <label for="status">Status</label>
+                <select id="status" name="status" required>
+                    <option value="available">Available</option>
+                    <option value="borrowed">Borrowed</option>
+                </select>
+            </div>
+
+            <div class="field" id="borrower-field" hidden>
+                <label for="borrowed_by">Borrowed by</label>
+                <input type="text" id="borrowed_by" name="borrowed_by" maxlength="150" placeholder="Borrower's name">
+            </div>
+        </div>
+
+        <div class="form-errors" id="form-errors" role="alert" hidden></div>
+
+        <div class="dialog-actions">
+            <button type="button" class="btn btn-ghost" id="dialog-cancel">Cancel</button>
+            <button type="submit" class="btn btn-primary" id="save-book-btn">Save Book</button>
+        </div>
+    </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

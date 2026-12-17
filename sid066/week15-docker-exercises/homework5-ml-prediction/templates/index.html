@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>House Price Predictor | Flask + scikit-learn</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="topbar">
+    <div class="container topbar-inner">
+        <a class="brand" href="/">
+            <span class="brand-mark">HP</span>
+            <span>House Price Predictor</span>
+        </a>
+        <nav class="nav" aria-label="Main navigation">
+            <a href="#predictor">Predict</a>
+            <a href="#model">Model</a>
+            <a href="/health" target="_blank" rel="noopener">Health</a>
+            <a href="/api/model" target="_blank" rel="noopener">Model API</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <section class="hero">
+        <div class="hero-copy">
+            <p class="eyebrow">Machine learning demo</p>
+            <h1>Estimate a house price in seconds</h1>
+            <p class="hero-text">
+                Enter five property details and the trained Random Forest model will
+                estimate its market value. The app exposes both a web form and a JSON API.
+            </p>
+            <div class="hero-chips">
+                <span>Flask</span>
+                <span>scikit-learn</span>
+                <span>Docker</span>
+                <span>REST API</span>
+            </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+            <div class="house-shape">
+                <div class="roof"></div>
+                <div class="house-body">
+                    <div class="door"></div>
+                    <div class="window"></div>
+                </div>
+            </div>
+            <div class="float-card float-one">R&sup2; {{ "%.2f"|format(metrics.get('r2', 0)) }}</div>
+            <div class="float-card float-two">MAE ${{ "{:,.0f}".format(metrics.get('mae', 0)) }}</div>
+        </div>
+    </section>
+
+    <section class="predictor" id="predictor">
+        <div class="card form-card">
+            <h2>Property details</h2>
+            <p class="card-subtitle">All fields use the ranges from the training data.</p>
+
+            <form id="prediction-form" method="post" action="/" novalidate>
+                <div class="field">
+                    <label for="area_sqft">Living area (sq ft)</label>
+                    <input
+                        type="number"
+                        id="area_sqft"
+                        name="area_sqft"
+                        min="200"
+                        max="10000"
+                        step="1"
+                        value="{{ form_values.area_sqft }}"
+                        required
+                    >
+                    <small class="field-error" id="error-area_sqft" {% if not errors.get('area_sqft') %}hidden{% endif %}>{{ errors.get('area_sqft', '') }}</small>
+                </div>
+
+                <div class="field-row">
+                    <div class="field">
+                        <label for="bedrooms">Bedrooms</label>
+                        <input
+                            type="number"
+                            id="bedrooms"
+                            name="bedrooms"
+                            min="1"
+                            max="10"
+                            step="1"
+                            value="{{ form_values.bedrooms }}"
+                            required
+                        >
+                        <small class="field-error" id="error-bedrooms" {% if not errors.get('bedrooms') %}hidden{% endif %}>{{ errors.get('bedrooms', '') }}</small>
+                    </div>
+                    <div class="field">
+                        <label for="bathrooms">Bathrooms</label>
+                        <input
+                            type="number"
+                            id="bathrooms"
+                            name="bathrooms"
+                            min="1"
+                            max="10"
+                            step="1"
+                            value="{{ form_values.bathrooms }}"
+                            required
+                        >
+                        <small class="field-error" id="error-bathrooms" {% if not errors.get('bathrooms') %}hidden{% endif %}>{{ errors.get('bathrooms', '') }}</small>
+                    </div>
+                </div>
+
+                <div class="field-row">
+                    <div class="field">
+                        <label for="age_years">Age (years)</label>
+                        <input
+                            type="number"
+                            id="age_years"
+                            name="age_years"
+                            min="0"
+                            max="100"
+                            step="1"
+                            value="{{ form_values.age_years }}"
+                            required
+                        >
+                        <small class="field-error" id="error-age_years" {% if not errors.get('age_years') %}hidden{% endif %}>{{ errors.get('age_years', '') }}</small>
+                    </div>
+                    <div class="field">
+                        <label for="location_score">Location score (1&ndash;10)</label>
+                        <input
+                            type="number"
+                            id="location_score"
+                            name="location_score"
+                            min="1"
+                            max="10"
+                            step="1"
+                            value="{{ form_values.location_score }}"
+                            required
+                        >
+                        <small class="field-error" id="error-location_score" {% if not errors.get('location_score') %}hidden{% endif %}>{{ errors.get('location_score', '') }}</small>
+                    </div>
+                </div>
+
+                <small class="field-error" id="error-model" {% if not errors.get('model') %}hidden{% endif %}>{{ errors.get('model', '') }}</small>
+
+                <button type="submit" class="btn btn-primary" id="predict-button">Predict Price</button>
+            </form>
+        </div>
+
+        <aside class="card result-card" id="result-card" aria-live="polite">
+            <p class="result-label">Estimated market value</p>
+            <div class="price" id="price-value">
+                {% if prediction is not none %}${{ "{:,.0f}".format(prediction) }}{% else %}&mdash;{% endif %}
+            </div>
+            <p class="result-note" id="result-note">
+                {% if prediction is not none %}
+                    Prediction generated from the details you entered.
+                {% else %}
+                    Fill in the form and click "Predict Price".
+                {% endif %}
+            </p>
+            <dl class="result-details" id="result-details">
+                {% if prediction is not none %}
+                    <div><dt>Area</dt><dd>{{ "{:,.0f}".format(form_values.area_sqft|float) }} sq ft</dd></div>
+                    <div><dt>Bedrooms</dt><dd>{{ form_values.bedrooms }}</dd></div>
+                    <div><dt>Bathrooms</dt><dd>{{ form_values.bathrooms }}</dd></div>
+                    <div><dt>Age</dt><dd>{{ form_values.age_years }} years</dd></div>
+                    <div><dt>Location score</dt><dd>{{ form_values.location_score }} / 10</dd></div>
+                {% endif %}
+            </dl>
+            <p class="disclaimer">Demo estimate from synthetic housing data. Not a real valuation.</p>
+        </aside>
+    </section>
+
+    <section class="model-section" id="model">
+        <div class="model-head">
+            <div>
+                <p class="eyebrow">How it works</p>
+                <h2>Model &amp; API</h2>
+            </div>
+            <p class="section-text">
+                A <strong>RandomForestRegressor</strong> is trained on 300 synthetic
+                properties using five numeric features. Twenty percent of the rows are
+                held out for testing.
+            </p>
+        </div>
+
+        <div class="model-grid">
+            <div class="card metric-card">
+                <span class="metric-label">R&sup2; score</span>
+                <strong>{{ "%.2f"|format(metrics.get('r2', 0)) }}</strong>
+            </div>
+            <div class="card metric-card">
+                <span class="metric-label">Mean absolute error</span>
+                <strong>${{ "{:,.0f}".format(metrics.get('mae', 0)) }}</strong>
+            </div>
+            <div class="card metric-card">
+                <span class="metric-label">Training rows</span>
+                <strong>{{ metrics.get('training_rows', 0) }}</strong>
+            </div>
+            <div class="card metric-card">
+                <span class="metric-label">Test rows</span>
+                <strong>{{ metrics.get('test_rows', 0) }}</strong>
+            </div>
+        </div>
+
+        <div class="card api-card">
+            <h3>REST API example</h3>
+            <p>
+                Send a POST request to <code>/api/predict</code> with the same five fields.
+                The web form uses this endpoint under the hood.
+            </p>
+            <pre><code>curl -X POST http://localhost:5001/api/predict \
+  -H "Content-Type: application/json" \
+  -d '{"area_sqft": 1800, "bedrooms": 3, "bathrooms": 2, "age_years": 10, "location_score": 7}'</code></pre>
+        </div>
+    </section>
+</main>
+
+<footer class="footer">
+    <div class="container footer-inner">
+        <span>House Price Predictor &middot; Flask + scikit-learn</span>
+        <span>Homework 5 &middot; Docker practice</span>
+    </div>
+</footer>
+
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

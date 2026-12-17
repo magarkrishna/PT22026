@@ -1,0 +1,50 @@
+services:
+  db:
+    image: mysql:8.4
+    container_name: student-db
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-student_db}
+      MYSQL_USER: ${MYSQL_USER:-studentuser}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-studentpass}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-rootpass}
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./database/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    networks:
+      - student_net
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u root -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: student-app
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_NAME: ${MYSQL_DATABASE:-student_db}
+      DB_USER: ${MYSQL_USER:-studentuser}
+      DB_PASSWORD: ${MYSQL_PASSWORD:-studentpass}
+    ports:
+      - "${APP_PORT:-8082}:80"
+    networks:
+      - student_net
+
+volumes:
+  db_data:
+    name: student_db_data
+
+networks:
+  student_net:
+    name: student_net
+    driver: bridge

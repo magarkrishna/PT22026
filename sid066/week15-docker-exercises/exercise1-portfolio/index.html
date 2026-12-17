@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Personal portfolio of Zhang Wei, Software Engineering student and web developer.">
+  <title>Zhang Wei | Personal Portfolio</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header" id="top">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="brand" href="#home">ZW<span>.</span></a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#home" class="active">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero section" id="home">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Hello, I'm</p>
+          <h1>Zhang <span>Wei</span></h1>
+          <p class="hero-role">Software Engineering Student &amp; Web Developer</p>
+          <p class="hero-text">
+            I build clean, responsive web applications and enjoy turning ideas into
+            reliable software. Currently studying at Yunnan University and exploring
+            full-stack development, cloud deployment, and containerization.
+          </p>
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">View My Work</a>
+            <a href="#contact" class="btn btn-ghost">Get In Touch</a>
+          </div>
+          <ul class="hero-social" aria-label="Social links">
+            <li><a href="https://github.com/" target="_blank" rel="noopener">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a href="mailto:zhangwei@example.com">Email</a></li>
+          </ul>
+        </div>
+
+        <div class="hero-card" aria-hidden="true">
+          <div class="avatar">ZW</div>
+          <div class="code-window">
+            <div class="code-dots"><i></i><i></i><i></i></div>
+            <pre><code><span class="c1">const</span> developer = {
+  name: <span class="c2">"Zhang Wei"</span>,
+  focus: <span class="c2">"web &amp; cloud"</span>,
+  stack: [<span class="c2">"PHP"</span>, <span class="c2">"Python"</span>, <span class="c2">"Docker"</span>],
+  building: <span class="c2">"useful things"</span>
+};</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">About Me</p>
+          <h2>Building with curiosity and care</h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-text reveal">
+            <p>
+              I'm a software engineering student based in Kunming, China. My interests
+              include web development, backend APIs, databases, and deploying applications
+              with Docker and Docker Compose.
+            </p>
+            <p>
+              I learn best by building. Every project I take on is a chance to write cleaner
+              code, design a better user experience, and understand how the pieces fit
+              together in production.
+            </p>
+            <div class="stats">
+              <div class="stat"><strong>10+</strong><span>Projects built</span></div>
+              <div class="stat"><strong>3</strong><span>Years learning</span></div>
+              <div class="stat"><strong>2</strong><span>Languages spoken</span></div>
+            </div>
+          </div>
+
+          <div class="skills reveal">
+            <h3>Skills &amp; Tools</h3>
+            <ul class="skill-list">
+              <li>HTML5</li>
+              <li>CSS3</li>
+              <li>JavaScript</li>
+              <li>PHP</li>
+              <li>Python</li>
+              <li>MySQL</li>
+              <li>Docker</li>
+              <li>Git &amp; GitHub</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="projects">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Projects</p>
+          <h2>Some things I've built</h2>
+        </div>
+
+        <div class="project-grid">
+          <article class="project-card reveal">
+            <div class="project-icon">&#127968;</div>
+            <h3>House Price Predictor</h3>
+            <p>
+              A Flask web app that uses a scikit-learn regression model to estimate
+              house prices from property features.
+            </p>
+            <ul class="tags">
+              <li>Python</li><li>Flask</li><li>scikit-learn</li><li>Docker</li>
+            </ul>
+          </article>
+
+          <article class="project-card reveal">
+            <div class="project-icon">&#128218;</div>
+            <h3>Online Book Manager</h3>
+            <p>
+              A multi-container application with an Nginx frontend, Node.js REST API,
+              and MySQL database managed by Docker Compose.
+            </p>
+            <ul class="tags">
+              <li>Node.js</li><li>Nginx</li><li>MySQL</li><li>Docker Compose</li>
+            </ul>
+          </article>
+
+          <article class="project-card reveal">
+            <div class="project-icon">&#127891;</div>
+            <h3>Student Management System</h3>
+            <p>
+              A PHP and MySQL CRUD application for managing student records with
+              prepared statements and server-side validation.
+            </p>
+            <ul class="tags">
+              <li>PHP</li><li>Apache</li><li>MySQL</li><li>Docker</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container contact-grid">
+        <div class="contact-copy reveal">
+          <p class="eyebrow">Contact</p>
+          <h2>Let's work together</h2>
+          <p>
+            Have an idea, a question, or just want to say hello? Send me a message and
+            I'll get back to you as soon as possible.
+          </p>
+          <ul class="contact-info">
+            <li><strong>Email:</strong> <a href="mailto:zhangwei@example.com">zhangwei@example.com</a></li>
+            <li><strong>Location:</strong> Kunming, Yunnan, China</li>
+            <li><strong>GitHub:</strong> <a href="https://github.com/" target="_blank" rel="noopener">github.com/zhangwei</a></li>
+          </ul>
+        </div>
+
+        <form class="contact-form reveal" id="contact-form" novalidate>
+          <div class="field">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" placeholder="Your name" required>
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" required>
+          </div>
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="5" placeholder="Write your message..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Send Message</button>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+          <p class="form-hint">This demo form only validates input in the browser.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year">2026</span> Zhang Wei. All rights reserved.</p>
+      <a href="#top" class="back-top">Back to top &uarr;</a>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
