@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CourseHub - Student Course Registration</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <div class="brand">
+        <span class="logo">CH</span>
+        <div>
+          <strong>CourseHub</strong>
+          <small>Student Course Registration</small>
+        </div>
+      </div>
+      <nav class="nav">
+        <a href="#courses">Courses</a>
+        <a href="#register">Register</a>
+        <a href="#registrations">Registrations</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <p class="kicker">Semester 2026-2027 · Spring</p>
+        <h1>Student Course Registration</h1>
+        <p class="lead">
+          Browse the courses offered this semester and register with your
+          student number and email. Seats are updated as students sign up.
+        </p>
+      </div>
+      <div class="stats">
+        <div class="stat"><b id="statCourses">-</b><span>Courses</span></div>
+        <div class="stat"><b id="statSeats">-</b><span>Seats left</span></div>
+        <div class="stat"><b id="statRegs">-</b><span>Registrations</span></div>
+      </div>
+    </section>
+
+    <div id="flash" class="flash" hidden></div>
+
+    <div class="layout">
+      <section id="courses" class="panel">
+        <div class="panel-head">
+          <h2>Available courses</h2>
+          <span class="hint">Click Register to pick a course</span>
+        </div>
+        <div id="courseList" class="course-list">
+          <p class="loading">Loading courses...</p>
+        </div>
+      </section>
+
+      <section id="register" class="panel">
+        <div class="panel-head">
+          <h2>New registration</h2>
+        </div>
+        <form id="regForm" class="reg-form" autocomplete="off">
+          <label>
+            <span>Student number</span>
+            <input id="student_no" name="student_no" type="text" placeholder="e.g. 2023001" maxlength="20" required>
+          </label>
+          <label>
+            <span>Full name</span>
+            <input id="full_name" name="full_name" type="text" placeholder="e.g. Krishna Magar" maxlength="100" required>
+          </label>
+          <label>
+            <span>Email</span>
+            <input id="email" name="email" type="email" placeholder="name@example.com" maxlength="120" required>
+          </label>
+          <label>
+            <span>Course</span>
+            <select id="course_id" name="course_id" required>
+              <option value="">Loading courses...</option>
+            </select>
+          </label>
+          <button type="submit" class="btn btn-primary">Register for course</button>
+        </form>
+      </section>
+    </div>
+
+    <section id="registrations" class="panel table-panel">
+      <div class="panel-head">
+        <h2>Registered students</h2>
+        <span class="hint" id="regCount"></span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Student</th>
+              <th>Email</th>
+              <th>Course</th>
+              <th>Registered</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="regBody">
+            <tr><td colspan="6" class="empty">Loading registrations...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="foot">
+      Frontend (Nginx) · REST API (Flask) · Database (MySQL) — Docker Compose
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
