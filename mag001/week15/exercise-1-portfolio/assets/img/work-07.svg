@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1250" width="1000" height="1250" role="img" aria-label="Line illustration of a browser window with a webpage layout">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#111110"/><stop offset="1" stop-color="#080808"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.55">
+      <stop offset="0" stop-color="#c9bda4" stop-opacity="0.12"/><stop offset="1" stop-color="#c9bda4" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="vig" cx="0.5" cy="0.5" r="0.75">
+      <stop offset="0.45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.78"/>
+    </radialGradient>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+  </defs>
+
+  <rect width="1000" height="1250" fill="url(#bg)"/>
+  <circle cx="500" cy="600" r="420" fill="url(#glow)"/>
+
+  <g fill="none" stroke="#ddd2ba" stroke-linejoin="round">
+    <!-- window -->
+    <rect x="200" y="270" width="600" height="640" rx="16" stroke-width="3" opacity="0.6"/>
+    <path d="M200,340 L800,340" stroke-width="2" opacity="0.4"/>
+
+    <!-- window dots -->
+    <g fill="#ddd2ba" stroke="none" opacity="0.45">
+      <circle cx="238" cy="305" r="7"/>
+      <circle cx="266" cy="305" r="7"/>
+      <circle cx="294" cy="305" r="7"/>
+    </g>
+
+    <!-- address bar -->
+    <rect x="330" y="294" width="300" height="22" rx="11" stroke-width="1.5" opacity="0.25"/>
+
+    <!-- page layout -->
+    <g stroke-width="2.5" opacity="0.4">
+      <rect x="250" y="390" width="240" height="26" rx="6"/>
+      <rect x="250" y="444" width="150" height="14" rx="4" opacity="0.6"/>
+      <rect x="250" y="500" width="500" height="160" rx="8"/>
+      <rect x="250" y="700" width="230" height="160" rx="8"/>
+      <rect x="520" y="700" width="230" height="160" rx="8"/>
+    </g>
+
+    <!-- fake text lines -->
+    <g stroke-width="2" opacity="0.25">
+      <path d="M250,610 L470,610"/>
+      <path d="M250,632 L400,632"/>
+    </g>
+
+    <!-- cursor -->
+    <path d="M640,640 L640,722 L668,698 L686,748 L708,738 L690,688 L724,684 Z" fill="#ddd2ba" stroke="none" opacity="0.6"/>
+  </g>
+
+  <rect width="1000" height="1250" fill="url(#vig)"/>
+  <rect width="1000" height="1250" filter="url(#grain)" opacity="0.14" style="mix-blend-mode:overlay"/>
+</svg>

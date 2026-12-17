@@ -1,0 +1,20 @@
+WordPress login for Exercise 2
+==============================
+
+Site URL : http://localhost:8081
+Admin    : http://localhost:8081/wp-admin/
+
+Username : krishna
+Password : Krishna@PT22026!
+Email    : krishnamagar0216@gmail.com
+
+Pages created
+-------------
+Home      (static front page)
+About
+Projects
+Contact
+
+To stop:   docker compose stop
+To start:  docker compose start
+To reset:  docker compose down -v   (deletes the database volume)

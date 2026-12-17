@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1250" width="1000" height="1250" role="img" aria-label="Line illustration of a Chinese character practice grid with the character zhong">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#121110"/><stop offset="1" stop-color="#080808"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.45" r="0.5">
+      <stop offset="0" stop-color="#c9bda4" stop-opacity="0.12"/><stop offset="1" stop-color="#c9bda4" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="vig" cx="0.5" cy="0.5" r="0.75">
+      <stop offset="0.45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.78"/>
+    </radialGradient>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+  </defs>
+
+  <rect width="1000" height="1250" fill="url(#bg)"/>
+  <circle cx="500" cy="540" r="380" fill="url(#glow)"/>
+
+  <g fill="none" stroke-linecap="square" stroke-linejoin="miter">
+    <!-- practice grid -->
+    <rect x="250" y="280" width="500" height="500" stroke="#ddd2ba" stroke-width="2" opacity="0.34"/>
+    <path d="M500,280 L500,780 M250,530 L750,530" stroke="#ddd2ba" stroke-width="1.5" stroke-dasharray="12 14" opacity="0.28"/>
+
+    <!-- 中 -->
+    <g stroke="#ddd2ba" stroke-width="6" opacity="0.62">
+      <rect x="372" y="412" width="256" height="236"/>
+      <path d="M500,352 L500,708"/>
+    </g>
+
+    <!-- small strokes, like writing practice -->
+    <g stroke="#ddd2ba" stroke-width="2" opacity="0.3">
+      <path d="M320,880 L680,880"/>
+      <path d="M300,930 L560,930"/>
+      <path d="M300,980 L470,980"/>
+    </g>
+  </g>
+
+  <rect width="1000" height="1250" fill="url(#vig)"/>
+  <rect width="1000" height="1250" filter="url(#grain)" opacity="0.14" style="mix-blend-mode:overlay"/>
+</svg>

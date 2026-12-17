@@ -1,0 +1,394 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Krishna Magar — Software Engineering</title>
+  <meta name="description" content="Krishna Magar — software engineering student from Nepal, studying at Yunnan University." />
+  <meta name="theme-color" content="#0a0a09" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%230a0a09'/><text x='50' y='68' font-size='42' font-family='Georgia,serif' fill='%23e9e5dd' text-anchor='middle'>宇</text></svg>" />
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      root.classList.add("js");
+      try {
+        var lang = localStorage.getItem("km-lang");
+        if (lang === "zh" || lang === "en") {
+          root.setAttribute("data-lang", lang);
+          root.setAttribute("lang", lang === "zh" ? "zh-CN" : "en");
+        }
+        if (sessionStorage.getItem("km-intro") || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          root.classList.add("intro-seen", "intro-done");
+        }
+      } catch (e) {}
+      /* Failsafe: never leave the intro covering the page if scripts fail. */
+      setTimeout(function () { root.classList.add("intro-seen", "intro-done"); }, 6000);
+    })();
+  </script>
+
+  <link rel="preload" href="assets/fonts/instrument-serif-regular.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- ================= INTRO ================= -->
+  <div class="intro" id="intro" aria-hidden="true">
+    <div class="intro-top">
+      <span class="label">( Portfolio )</span>
+      <span class="label">( 2026 )</span>
+    </div>
+    <div class="intro-center">
+      <span class="intro-name"><span>Krishna Magar</span></span>
+      <span class="intro-cn" lang="zh-CN">宇泽</span>
+    </div>
+    <div class="intro-bottom">
+      <span class="label">( Loading )</span>
+      <span class="label intro-count" id="introCount">000</span>
+    </div>
+    <div class="intro-bar" aria-hidden="true"><span id="introBar"></span></div>
+  </div>
+
+  <canvas class="dots" id="dots" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="cursor" id="cursor" aria-hidden="true"><span id="cursorLabel"></span></div>
+
+  <header class="site-header" id="header">
+    <a class="brand" href="#home" aria-label="Krishna Magar — home">
+      <span class="brand-full">Krishna Magar</span>
+      <span class="brand-short" aria-hidden="true">KM</span>
+    </a>
+
+    <div class="header-right">
+      <nav class="site-nav" aria-label="Sections">
+        <a href="#home" class="is-active tr" aria-current="true">
+          <span class="tr-en">Home</span><span class="tr-cn" lang="zh-CN" aria-hidden="true">首页</span>
+        </a>
+        <a href="#about" class="tr">
+          <span class="tr-en">About</span><span class="tr-cn" lang="zh-CN" aria-hidden="true">关于</span>
+        </a>
+        <a href="#projects" class="tr">
+          <span class="tr-en">Projects</span><span class="tr-cn" lang="zh-CN" aria-hidden="true">项目</span>
+        </a>
+        <a href="#contact" class="tr">
+          <span class="tr-en">Contact</span><span class="tr-cn" lang="zh-CN" aria-hidden="true">联系</span>
+        </a>
+      </nav>
+
+      <div class="header-tools">
+        <button class="lang-toggle" id="langToggle" type="button" aria-label="切换到中文" data-cursor="EN/中">
+          <span class="lang-opt" data-lang-opt="en">EN</span>
+          <span class="lang-sep" aria-hidden="true">/</span>
+          <span class="lang-opt" data-lang-opt="zh">中</span>
+        </button>
+
+        <button class="sound-btn" id="soundToggle" type="button" aria-label="Disable sound" aria-pressed="true" data-cursor="Sound">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 10v4M8.5 7v10M13 9v6M17.5 11v2M21 10v4" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= HOME ================= -->
+    <section class="hero" id="home">
+      <div class="hero-inner">
+        <p class="hero-status">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span class="lang-en">Open to internships &amp; collaborations</span>
+          <span class="lang-zh" lang="zh-CN">开放实习与合作机会</span>
+        </p>
+
+        <h1 class="hero-lockup">
+          <span class="hero-name tr">
+            <span class="tr-en">Krishna Magar</span>
+            <span class="tr-cn" lang="zh-CN" aria-hidden="true">宇泽</span>
+          </span>
+        </h1>
+
+        <p class="hero-line tr">
+          <span class="tr-en">an enthusiastic software engineering student who loves creativity.</span>
+          <span class="tr-cn" lang="zh-CN" aria-hidden="true">一个热爱创造力的软件工程学生。</span>
+        </p>
+
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#projects" data-cursor="Open">
+            <span class="lang-en">View work</span>
+            <span class="lang-zh" lang="zh-CN">查看作品</span>
+          </a>
+          <a class="btn" href="assets/cv/Krishna-Magar-CV.pdf" download="Krishna-Magar-CV.pdf" data-cursor="Open">
+            <span class="lang-en">Download CV</span>
+            <span class="lang-zh" lang="zh-CN">下载简历</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-foot">
+        <span class="label tr">
+          <span class="tr-en">( Scroll )</span>
+          <span class="tr-cn" lang="zh-CN" aria-hidden="true">( 滚动 )</span>
+        </span>
+        <span class="label tr">
+          <span class="tr-en">( Portfolio )</span>
+          <span class="tr-cn" lang="zh-CN" aria-hidden="true">( 作品集 )</span>
+        </span>
+      </div>
+    </section>
+
+    <!-- ================= ABOUT ================= -->
+    <section class="section about" id="about">
+      <div class="section-head" data-reveal>
+        <h2 class="label tr">
+          <span class="tr-en">( About )</span>
+          <span class="tr-cn" lang="zh-CN" aria-hidden="true">( 关于 )</span>
+        </h2>
+        <span class="label">( 01 )</span>
+      </div>
+
+      <div class="about-grid">
+        <p class="lede tr tr-block" data-reveal>
+          <span class="tr-en">I believe the best software is often the simplest. I spend my time building small tools that solve real problems, focusing on the details users feel but don't notice.</span>
+          <span class="tr-cn" lang="zh-CN" aria-hidden="true">我相信最好的软件往往是最简单的。我把时间花在构建解决真实问题的小工具上，专注于用户能感受到却不会注意到的细节。</span>
+        </p>
+
+        <dl class="facts">
+          <div class="fact" data-reveal>
+            <dt class="label tr">
+              <span class="tr-en">( education )</span>
+              <span class="tr-cn" lang="zh-CN" aria-hidden="true">( 教育 )</span>
+            </dt>
+            <dd>
+              <span class="fact-lang lang-en">
+                <span class="fact-item">Yunnan University, China<br /><span class="muted">B.E. Software Engineering, 2023 to present</span></span>
+                <span class="fact-item">Pinnacle College, Lalitpur, Nepal<br /><span class="muted">High school, 2021 to 2023</span></span>
+              </span>
+              <span class="fact-lang lang-zh" lang="zh-CN">
+                <span class="fact-item">中国，云南大学<br /><span class="muted">软件工程 本科，2023 至今</span></span>
+                <span class="fact-item">尼泊尔，拉利特普尔，Pinnacle College<br /><span class="muted">高中，2021 至 2023</span></span>
+              </span>
+            </dd>
+          </div>
+          <div class="fact" data-reveal>
+            <dt class="label tr">
+              <span class="tr-en">( languages )</span>
+              <span class="tr-cn" lang="zh-CN" aria-hidden="true">( 语言 )</span>
+            </dt>
+            <dd>
+              <span class="lang-en">Nepali (native), English (IELTS 9), Hindi (C2), Chinese (HSK 4), German (B1), Japanese (N5)</span>
+              <span class="lang-zh" lang="zh-CN">尼泊尔语（母语）、英语（雅思 9）、印地语（C2）、中文（HSK 4）、德语（B1）、日语（N5）</span>
+            </dd>
+          </div>
+          <div class="fact" data-reveal>
+            <dt class="label tr">
+              <span class="tr-en">( tools )</span>
+              <span class="tr-cn" lang="zh-CN" aria-hidden="true">( 工具 )</span>
+            </dt>
+            <dd>
+              <span class="lang-en">HTML, CSS, JavaScript, React, C++, Python, Django, Flask, PHP, MySQL</span>
+              <span class="lang-zh" lang="zh-CN">HTML、CSS、JavaScript、React、C++、Python、Django、Flask、PHP、MySQL</span>
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ================= PROJECTS ================= -->
+    <section class="section projects" id="projects">
+      <div class="section-head" data-reveal>
+        <h2 class="label tr">
+          <span class="tr-en">( Projects )</span>
+          <span class="tr-cn" lang="zh-CN" aria-hidden="true">( 项目 )</span>
+        </h2>
+        <span class="label">( 07 )</span>
+      </div>
+
+      <div class="works">
+        <button class="project" type="button" data-project="0" data-reveal data-cursor="Read">
+          <span class="project-info">
+            <span class="label">( 01 )</span>
+            <span class="project-title tr">
+              <span class="tr-en">Petal</span><span class="tr-cn" lang="zh-CN" aria-hidden="true">花瓣</span>
+            </span>
+            <span class="label project-sub tr">
+              <span class="tr-en">Iris classification · Python, Scikit-learn</span>
+              <span class="tr-cn" lang="zh-CN" aria-hidden="true">鸢尾花分类 · Python · Scikit-learn</span>
+            </span>
+          </span>
+          <span class="project-rule" aria-hidden="true"></span>
+          <span class="project-media"><img src="assets/img/work-01.svg" alt="Iris flower line drawing" loading="lazy" /></span>
+        </button>
+
+        <button class="project" type="button" data-project="1" data-reveal data-cursor="Read">
+          <span class="project-info">
+            <span class="label">( 02 )</span>
+            <span class="project-title tr">
+              <span class="tr-en">Roadsense</span><span class="tr-cn" lang="zh-CN" aria-hidden="true">路感</span>
+            </span>
+            <span class="label project-sub tr">
+              <span class="tr-en">Vehicle segmentation &amp; speed · Python, OpenCV, PyTorch</span>
+              <span class="tr-cn" lang="zh-CN" aria-hidden="true">实时车辆分割与测速 · Python · OpenCV · PyTorch</span>
+            </span>
+          </span>
+          <span class="project-rule" aria-hidden="true"></span>
+          <span class="project-media"><img src="assets/img/work-02.svg" alt="Car in a detection box" loading="lazy" /></span>
+        </button>
+
+        <button class="project" type="button" data-project="2" data-reveal data-cursor="Read">
+          <span class="project-info">
+            <span class="label">( 03 )</span>
+            <span class="project-title tr">
+              <span class="tr-en">Reelhouse</span><span class="tr-cn" lang="zh-CN" aria-hidden="true">影舍</span>
+            </span>
+            <span class="label project-sub tr">
+              <span class="tr-en">Movie recommender · Python, Flask, JavaScript</span>
+              <span class="tr-cn" lang="zh-CN" aria-hidden="true">电影推荐网站 · Python · Flask · JavaScript</span>
+            </span>
+          </span>
+          <span class="project-rule" aria-hidden="true"></span>
+          <span class="project-media"><img src="assets/img/work-03.svg" alt="Film strip illustration" loading="lazy" /></span>
+        </button>
+
+        <button class="project" type="button" data-project="3" data-reveal data-cursor="Read">
+          <span class="project-info">
+            <span class="label">( 04 )</span>
+            <span class="project-title tr">
+              <span class="tr-en">Platewise</span><span class="tr-cn" lang="zh-CN" aria-hidden="true">餐盘</span>
+            </span>
+            <span class="label project-sub tr">
+              <span class="tr-en">Food classifier · Python, TensorFlow, Flask</span>
+              <span class="tr-cn" lang="zh-CN" aria-hidden="true">食物分类器 · Python · TensorFlow · Flask</span>
+            </span>
+          </span>
+          <span class="project-rule" aria-hidden="true"></span>
+          <span class="project-media"><img src="assets/img/work-04.svg" alt="Noodle bowl illustration" loading="lazy" /></span>
+        </button>
+
+        <button class="project" type="button" data-project="4" data-reveal data-cursor="Read">
+          <span class="project-info">
+            <span class="label">( 05 )</span>
+            <span class="project-title tr">
+              <span class="tr-en">Echo</span><span class="tr-cn" lang="zh-CN" aria-hidden="true">回声</span>
+            </span>
+            <span class="label project-sub tr">
+              <span class="tr-en">Personal chatbot · Python, NLP, Flask</span>
+              <span class="tr-cn" lang="zh-CN" aria-hidden="true">个人聊天机器人 · Python · NLP · Flask</span>
+            </span>
+          </span>
+          <span class="project-rule" aria-hidden="true"></span>
+          <span class="project-media"><img src="assets/img/work-05.svg" alt="Chat bubbles illustration" loading="lazy" /></span>
+        </button>
+
+        <button class="project" type="button" data-project="5" data-reveal data-cursor="Read">
+          <span class="project-info">
+            <span class="label">( 06 )</span>
+            <span class="project-title tr">
+              <span class="tr-en">Hanzi</span><span class="tr-cn" lang="zh-CN" aria-hidden="true">汉字</span>
+            </span>
+            <span class="label project-sub tr">
+              <span class="tr-en">Learning Chinese · HTML, CSS, JavaScript</span>
+              <span class="tr-cn" lang="zh-CN" aria-hidden="true">学中文网站 · HTML · CSS · JavaScript</span>
+            </span>
+          </span>
+          <span class="project-rule" aria-hidden="true"></span>
+          <span class="project-media"><img src="assets/img/work-06.svg" alt="Chinese character grid" loading="lazy" /></span>
+        </button>
+
+        <button class="project" type="button" data-project="6" data-reveal data-cursor="Read">
+          <span class="project-info">
+            <span class="label">( 07 )</span>
+            <span class="project-title tr">
+              <span class="tr-en">Field Notes</span><span class="tr-cn" lang="zh-CN" aria-hidden="true">田野笔记</span>
+            </span>
+            <span class="label project-sub tr">
+              <span class="tr-en">This website · HTML, CSS, Nginx, Docker</span>
+              <span class="tr-cn" lang="zh-CN" aria-hidden="true">个人作品集网站 · HTML · CSS · Nginx · Docker</span>
+            </span>
+          </span>
+          <span class="project-rule" aria-hidden="true"></span>
+          <span class="project-media"><img src="assets/img/work-07.svg" alt="Browser window illustration" loading="lazy" /></span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT ================= -->
+    <section class="section contact" id="contact">
+      <div class="section-head" data-reveal>
+        <h2 class="label tr">
+          <span class="tr-en">( Contact )</span>
+          <span class="tr-cn" lang="zh-CN" aria-hidden="true">( 联系 )</span>
+        </h2>
+        <span class="label">( 03 )</span>
+      </div>
+
+      <div class="contact-row">
+        <div class="contact-block" data-reveal>
+          <span class="label tr">
+            <span class="tr-en">( email )</span>
+            <span class="tr-cn" lang="zh-CN" aria-hidden="true">( 邮箱 )</span>
+          </span>
+          <button class="mail" id="copyMail" type="button" data-copy="krishnamagar0216@gmail.com" data-cursor="Copy">
+            <span>krishnamagar0216@gmail.com</span>
+            <span class="label mail-tip" id="mailTip">( copied! )</span>
+          </button>
+        </div>
+
+        <div class="contact-block" data-reveal>
+          <span class="label tr">
+            <span class="tr-en">( social )</span>
+            <span class="tr-cn" lang="zh-CN" aria-hidden="true">( 社交 )</span>
+          </span>
+          <div class="contact-links">
+            <a class="ext" href="https://instagram.com/magarkrishna_" target="_blank" rel="noopener" data-cursor="Open">Instagram ↗</a>
+            <a class="ext" href="https://github.com/magarkrishna" target="_blank" rel="noopener" data-cursor="Open">GitHub ↗</a>
+          </div>
+        </div>
+
+        <div class="contact-block contact-block--end" data-reveal>
+          <span class="label tr">
+            <span class="tr-en">( based in )</span>
+            <span class="tr-cn" lang="zh-CN" aria-hidden="true">( 所在地 )</span>
+          </span>
+          <span class="footer-value">
+            <span class="lang-en">Nepal</span>
+            <span class="lang-zh" lang="zh-CN">尼泊尔</span>
+          </span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-bottom" data-reveal>
+      <span>© <span id="year">2026</span> Krishna Magar</span>
+      <span class="label">( HTML · CSS · JS )</span>
+      <span class="label">( Docker + Nginx · v2.0 )</span>
+    </div>
+  </footer>
+
+  <!-- ================= PROJECT MODAL ================= -->
+  <div class="modal" id="projectModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalDesc" tabindex="-1">
+      <button class="modal-close label" id="modalClose" type="button" data-close>
+        <span class="lang-en">( Close )</span>
+        <span class="lang-zh" lang="zh-CN">( 关闭 )</span>
+      </button>
+      <div class="modal-grid">
+        <div class="modal-media"><img id="modalImg" alt="" /></div>
+        <div class="modal-body">
+          <span class="label" id="modalIndex">( 01 )</span>
+          <h3 class="modal-title" id="modalTitle"></h3>
+          <span class="label modal-cn" id="modalCn"></span>
+          <p class="modal-desc" id="modalDesc"></p>
+          <span class="label modal-stack" id="modalStack"></span>
+          <div class="modal-links" id="modalLinks"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

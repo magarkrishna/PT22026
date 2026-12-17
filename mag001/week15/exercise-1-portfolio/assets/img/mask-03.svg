@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1250">
+  <g fill="none" stroke="#fff" stroke-linejoin="round">
+    <rect x="318" y="190" width="364" height="870" rx="14" stroke-width="3"/>
+    <g fill="#fff" stroke="none">
+      <rect x="338" y="220" width="24" height="34" rx="4"/>
+      <rect x="338" y="284" width="24" height="34" rx="4"/>
+      <rect x="338" y="348" width="24" height="34" rx="4"/>
+      <rect x="338" y="412" width="24" height="34" rx="4"/>
+      <rect x="338" y="476" width="24" height="34" rx="4"/>
+      <rect x="338" y="540" width="24" height="34" rx="4"/>
+      <rect x="338" y="604" width="24" height="34" rx="4"/>
+      <rect x="338" y="668" width="24" height="34" rx="4"/>
+      <rect x="338" y="732" width="24" height="34" rx="4"/>
+      <rect x="338" y="796" width="24" height="34" rx="4"/>
+      <rect x="338" y="860" width="24" height="34" rx="4"/>
+      <rect x="338" y="924" width="24" height="34" rx="4"/>
+      <rect x="338" y="988" width="24" height="34" rx="4"/>
+      <rect x="638" y="220" width="24" height="34" rx="4"/>
+      <rect x="638" y="284" width="24" height="34" rx="4"/>
+      <rect x="638" y="348" width="24" height="34" rx="4"/>
+      <rect x="638" y="412" width="24" height="34" rx="4"/>
+      <rect x="638" y="476" width="24" height="34" rx="4"/>
+      <rect x="638" y="540" width="24" height="34" rx="4"/>
+      <rect x="638" y="604" width="24" height="34" rx="4"/>
+      <rect x="638" y="668" width="24" height="34" rx="4"/>
+      <rect x="638" y="732" width="24" height="34" rx="4"/>
+      <rect x="638" y="796" width="24" height="34" rx="4"/>
+      <rect x="638" y="860" width="24" height="34" rx="4"/>
+      <rect x="638" y="924" width="24" height="34" rx="4"/>
+      <rect x="638" y="988" width="24" height="34" rx="4"/>
+    </g>
+    <rect x="386" y="232" width="228" height="230" stroke-width="3"/>
+    <rect x="386" y="504" width="228" height="230" stroke-width="3"/>
+    <rect x="386" y="776" width="228" height="230" stroke-width="3"/>
+    <path d="M462,572 L566,619 L462,666 Z" fill="#fff" stroke="none"/>
+    <path d="M410,430 L470,370 L520,420 L560,382 L590,430" stroke-width="3"/>
+    <path d="M410,948 L458,900 L500,940 L540,912 L590,948" stroke-width="3"/>
+  </g>
+</svg>

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1250" width="1000" height="1250" role="img" aria-label="Line illustration of an iris flower">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#121110"/><stop offset="1" stop-color="#080808"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.38" r="0.55">
+      <stop offset="0" stop-color="#c9bda4" stop-opacity="0.14"/><stop offset="1" stop-color="#c9bda4" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="vig" cx="0.5" cy="0.5" r="0.75">
+      <stop offset="0.45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.78"/>
+    </radialGradient>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+  </defs>
+
+  <rect width="1000" height="1250" fill="url(#bg)"/>
+  <circle cx="500" cy="560" r="400" fill="url(#glow)"/>
+
+  <g fill="none" stroke="#d8cdb6" stroke-width="1" opacity="0.10">
+    <ellipse cx="500" cy="620" rx="230" ry="180"/>
+    <ellipse cx="500" cy="620" rx="300" ry="235"/>
+    <ellipse cx="500" cy="620" rx="370" ry="290"/>
+  </g>
+
+  <g fill="none" stroke="#ddd2ba" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.6">
+    <!-- back petals -->
+    <path d="M500,650 C410,570 372,455 424,360 C472,432 496,540 500,650"/>
+    <path d="M500,650 C590,570 628,455 576,360 C528,432 504,540 500,650"/>
+    <!-- centre petal -->
+    <path d="M500,650 C468,548 470,462 500,402 C530,462 532,548 500,650"/>
+    <!-- lower petals -->
+    <path d="M500,650 C426,704 386,796 428,878 C476,824 498,738 500,650"/>
+    <path d="M500,650 C574,704 614,796 572,878 C524,824 502,738 500,650"/>
+    <!-- stem -->
+    <path d="M500,650 C502,770 502,900 500,1040"/>
+    <!-- leaf -->
+    <path d="M500,868 C426,846 388,888 378,948 C452,956 490,914 500,868"/>
+  </g>
+
+  <rect width="1000" height="1250" fill="url(#vig)"/>
+  <rect width="1000" height="1250" filter="url(#grain)" opacity="0.14" style="mix-blend-mode:overlay"/>
+</svg>

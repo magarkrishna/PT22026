@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1250" width="1000" height="1250" role="img" aria-label="Line illustration of a car with a detection box and speed lines">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#111110"/><stop offset="1" stop-color="#080808"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.55" r="0.55">
+      <stop offset="0" stop-color="#c9bda4" stop-opacity="0.12"/><stop offset="1" stop-color="#c9bda4" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="vig" cx="0.5" cy="0.5" r="0.75">
+      <stop offset="0.45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.78"/>
+    </radialGradient>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+  </defs>
+
+  <rect width="1000" height="1250" fill="url(#bg)"/>
+  <circle cx="500" cy="700" r="420" fill="url(#glow)"/>
+
+  <g fill="none" stroke="#ddd2ba" stroke-linecap="round" stroke-linejoin="round">
+    <!-- road -->
+    <path d="M120,940 L880,940" stroke-width="2" opacity="0.35"/>
+    <path d="M180,985 L300,985 M400,985 L520,985 M620,985 L740,985" stroke-width="2" opacity="0.2"/>
+
+    <!-- detection box -->
+    <rect x="170" y="640" width="690" height="270" stroke-width="2" stroke-dasharray="12 14" opacity="0.45"/>
+
+    <!-- car body -->
+    <g stroke-width="3" opacity="0.62">
+      <path d="M210,800 L290,800 L356,706 L644,706 L714,800 L790,800 L806,846 L806,872 L198,872 L198,846 Z"/>
+      <!-- windows -->
+      <path d="M372,790 L414,724 L500,724 L500,790 Z"/>
+      <path d="M520,724 L606,724 L646,790 L520,790 Z"/>
+      <!-- wheels -->
+      <circle cx="340" cy="872" r="44"/>
+      <circle cx="676" cy="872" r="44"/>
+      <circle cx="340" cy="872" r="17" opacity="0.5"/>
+      <circle cx="676" cy="872" r="17" opacity="0.5"/>
+    </g>
+
+    <!-- speed lines -->
+    <g stroke-width="2" opacity="0.35">
+      <path d="M54,760 L176,760"/>
+      <path d="M34,806 L166,806"/>
+      <path d="M64,852 L154,852"/>
+      <path d="M88,898 L144,898"/>
+    </g>
+
+    <!-- corner marks -->
+    <g stroke-width="3" opacity="0.55">
+      <path d="M170,660 L170,640 L190,640"/>
+      <path d="M840,640 L860,640 L860,660"/>
+      <path d="M860,890 L860,910 L840,910"/>
+      <path d="M190,910 L170,910 L170,890"/>
+    </g>
+  </g>
+
+  <rect width="1000" height="1250" fill="url(#vig)"/>
+  <rect width="1000" height="1250" filter="url(#grain)" opacity="0.14" style="mix-blend-mode:overlay"/>
+</svg>

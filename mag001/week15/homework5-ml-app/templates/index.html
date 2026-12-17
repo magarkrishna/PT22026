@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student Performance Prediction</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="page">
+    <header class="intro">
+      <p class="tag">Machine Learning · Flask · Docker</p>
+      <h1>Student Performance Prediction</h1>
+      <p class="lead">
+        Enter a student's study habits and previous results.
+        The model estimates the final score out of 100.
+      </p>
+    </header>
+
+    <section class="card">
+      <form method="post" action="{{ url_for('predict') }}">
+        <div class="fields">
+          {% for name, spec in fields.items() %}
+          <label for="{{ name }}">
+            <span>{{ spec[3] }}</span>
+            <input
+              id="{{ name }}"
+              name="{{ name }}"
+              type="number"
+              min="{{ spec[0] }}"
+              max="{{ spec[1] }}"
+              step="{{ spec[2] }}"
+              value="{{ '%g'|format(form[name]) }}"
+              required>
+          </label>
+          {% endfor %}
+        </div>
+        <button type="submit">Predict final score</button>
+      </form>
+      {% if error %}
+      <p class="alert">{{ error }}</p>
+      {% endif %}
+    </section>
+
+    {% if result %}
+    <section class="result{% if not result['pass'] %} is-fail{% endif %}">
+      <div>
+        <p class="label">Predicted final score</p>
+        <p class="score">{{ result['predicted_score'] }}<span>/ 100</span></p>
+      </div>
+      <div class="verdict">
+        <span class="badge">{{ 'Pass' if result['pass'] else 'Below pass mark' }}</span>
+        <p>Pass mark: {{ result['pass_mark'] }}</p>
+      </div>
+    </section>
+    {% endif %}
+
+    <footer class="note">
+      Random Forest model trained on {{ n_samples }} sample records ·
+      R² {{ metrics.r2 }} · MAE {{ metrics.mae }} points
+    </footer>
+  </main>
+</body>
+</html>
